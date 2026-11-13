@@ -7,22 +7,39 @@
 
 ### Every alert tied to the business flow it hit
 
-Flowhawk is observability for engineering teams without an SRE. It monitors your business flows, like sign-up and checkout. When one breaks, it shows how many customers were affected, which change most likely caused it, and the traces behind it.
+Flowhawk is observability organised around your business flows, like sign-up and checkout. When one breaks, it tells you which step failed, how many requests it hit and which change most likely caused it, with the traces, logs and issue behind it. It runs on OpenTelemetry and ClickHouse.
 
 An alert from Flowhawk reads like this:
 
-> Checkout failures rose from 0.2% to 9% at 14:02, about 340 orders. It started one minute after deploy api@4f2c. Here are the three traces that show it.
+> Checkout is failing in the place-order step. The error rate rose from 0.27% to 17% right after web 1.5.0 was deployed at 21:05, and 121 requests failed. A rollback of web to 1.4.2 is waiting for approval.
 
-**How it works**
+If your team has no SRE, Flowhawk mostly sets itself up from your traffic. If it does, flows, alerts and dashboards live as config in git, and on-call and escalation sit next to the telemetry. An agent investigates new incidents, and anything that touches your systems runs only after someone approves it.
 
-- Point any OpenTelemetry SDK or collector at Flowhawk, or keep your Sentry SDK and change its DSN.
-- Flowhawk drafts your flows from the first few hours of traffic.
-- An agent investigates new incidents. Anything that touches your systems, like a rollback or a config change, runs only after someone approves it.
+**Sending data**
+
+Point any OpenTelemetry SDK or collector at Flowhawk, or keep your Sentry SDK and change its DSN. Our own SDKs add exact flow tags and sampling per flow.
+
+| Language | Install |
+| --- | --- |
+| Node.js | `npm install @flowhawk/sdk-node` |
+| Browser | `npm install @flowhawk/browser` |
+| React Native | `npm install @flowhawk/react-native` |
+| Python | `pip install flowhawk-sdk` |
+| Go | `go get github.com/flowhawk-dev/flowhawk-go` |
+| Java and Kotlin | `dev.flowhawk:flowhawk-sdk` on Maven Central |
+| Rust | `cargo add flowhawk` |
+
+The .NET, Ruby, PHP and mobile SDKs are on their way to their registries. [Setup per language](https://flowhawk.dev/docs/languages).
+
+**Where it runs**
+
+By default we host it on shared servers in Germany. You can also keep your telemetry in your own ClickHouse (ClickHouse Cloud or your own server), or have us run storage inside your AWS, Google Cloud or Azure account.
 
 **Here on GitHub**
 
-- [flowhawk-byoc](https://github.com/flowhawk-dev/flowhawk-byoc): Terraform to run Flowhawk's data storage in your own AWS, Google Cloud or Azure account.
+- [flowhawk-go](https://github.com/flowhawk-dev/flowhawk-go) is the Go SDK.
+- [flowhawk-byoc](https://github.com/flowhawk-dev/flowhawk-byoc) holds the Terraform modules that run Flowhawk's storage in your own cloud account.
 
 **Elsewhere**
 
-[Website](https://flowhawk.dev) · [Docs](https://flowhawk.dev/docs/) · [Status](https://status.flowhawk.dev) · [hello@flowhawk.dev](mailto:hello@flowhawk.dev)
+[Try it free for 14 days](https://app.flowhawk.dev/signup?trial=1) · [Live demo](https://app.flowhawk.dev/demo) · [Docs](https://flowhawk.dev/docs/) · [Status](https://status.flowhawk.dev) · [hello@flowhawk.dev](mailto:hello@flowhawk.dev)
