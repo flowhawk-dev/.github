@@ -37,6 +37,8 @@ By default we host it on shared servers in Germany. You can also keep your telem
 
 **Here on GitHub**
 
+- [examples](https://github.com/flowhawk-dev/examples) has small apps in Node.js, Python, Go, Java, Rust, Ruby, .NET and the browser that send traces, logs and errors to Flowhawk.
+- [deploy-check](https://github.com/flowhawk-dev/deploy-check) is a GitHub Action that waits for Flowhawk's verdict after a deploy and fails the job when a business flow got worse ([guide](https://flowhawk.dev/integrations/deploy-check-github-action)).
 - [flowhawk-go](https://github.com/flowhawk-dev/flowhawk-go) is the Go SDK.
 - [flowhawk-byoc](https://github.com/flowhawk-dev/flowhawk-byoc) holds the Terraform modules that run Flowhawk's storage in your own cloud account.
 
