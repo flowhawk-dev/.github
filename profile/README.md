@@ -5,7 +5,7 @@
   </picture>
 </a>
 
-### Every alert tied to the business flow it hit
+### [Flowhawk](https://flowhawk.dev): observability and on-call
 
 Flowhawk is observability organised around your business flows, like sign-up and checkout. When one breaks, it tells you which step failed, how many requests it hit and which change most likely caused it, with the traces, logs and issue behind it. It runs on OpenTelemetry and ClickHouse.
 
@@ -44,4 +44,4 @@ By default we host it on shared servers in Germany. You can also keep your telem
 
 **Elsewhere**
 
-[Try it free for 14 days](https://app.flowhawk.dev/signup?trial=1) · [Live demo](https://app.flowhawk.dev/demo) · [Docs](https://flowhawk.dev/docs/) · [Status](https://status.flowhawk.dev) · [hello@flowhawk.dev](mailto:hello@flowhawk.dev)
+[Flowhawk](https://flowhawk.dev) · [Try it free for 14 days](https://app.flowhawk.dev/signup?trial=1) · [Live demo](https://app.flowhawk.dev/demo) · [Docs](https://flowhawk.dev/docs/) · [Status](https://status.flowhawk.dev) · [hello@flowhawk.dev](mailto:hello@flowhawk.dev)
